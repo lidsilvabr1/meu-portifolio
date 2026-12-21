@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Portfólio estático de projetos de desenvolvimento com visual retro-cyber." />
+    <title>Lideon.Silva // Projetos</title>
+
+    <!-- Fontes: Pixel (destaques), Moderna (títulos/UI) e Mono (tags/código) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Silkscreen:wght@400;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+        rel="stylesheet" />
+
+    <link rel="stylesheet" href="./styles.css" />
+</head>
+
+<body>
+    <!-- Camadas visuais de fundo (grid retro-cyber + scanlines sutis no dark mode) -->
+    <div class="bg-grid" aria-hidden="true"></div>
+    <div class="bg-glow" aria-hidden="true"></div>
+    <div class="crt-overlay" aria-hidden="true"></div>
+
+    <!-- Barra de navegação superior -->
+    <header class="topbar">
+        <div class="container topbar__inner">
+            <a href="#top" class="brand" aria-label="Início">
+                <span class="brand__prompt">&gt;_</span>
+                <span class="brand__name" id="brand-name">dev.nick</span>
+                <span class="brand__cursor" aria-hidden="true"></span>
+            </a>
+
+            <nav class="nav" aria-label="Navegação principal">
+                <a href="#projects" data-i18n="nav.projects">Projetos</a>
+                <a href="#about" data-i18n="nav.about">Sobre</a>
+                <a href="#stack" data-i18n="nav.stack">Stack</a>
+                <a href="#contact" data-i18n="nav.contact">Contato</a>
+            </nav>
+
+            <div class="topbar__controls">
+                <button id="lang-toggle" class="ctrl-btn" type="button" aria-label="Alternar idioma" title="PT / EN">
+                    <span class="ctrl-btn__label" id="lang-label">PT</span>
+                </button>
+
+                <button id="theme-toggle" class="ctrl-btn" type="button" aria-label="Alternar tema claro e escuro"
+                    title="Tema">
+                    <span id="theme-icon" aria-hidden="true">☀</span>
+                    <span class="ctrl-btn__text" id="theme-label" data-i18n="controls.light">Light</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main id="top">
+        <!-- HERO / Perfil -->
+        <section class="hero container">
+            <div class="hero__card">
+                <div class="hero__avatar-wrap" id="hero-avatar">
+                    <!-- Renderizado via app.js (imagem real ou avatar SVG pixel fallback) -->
+                </div>
+
+                <div class="hero__content">
+                    <div class="hero__eyebrow">
+                        <span class="status-dot" aria-hidden="true"></span>
+                        <span id="hero-availability">Disponível para projetos</span>
+                    </div>
+
+                    <h1 class="hero__title">
+                        <span id="hero-name">Lideon.Silva</span>
+                        <span class="hero__handle" id="hero-handle">@Lid.Brasil</span>
+                    </h1>
+
+                    <p class="hero__role" id="hero-role">Desenvolvedor Full-Stack &amp; Criador de Ferramentas</p>
+                    <p class="hero__bio" id="hero-bio">
+                        Construindo aplicações web rápidas, APIs escaláveis e interfaces com personalidade.
+                    </p>
+
+                    <div class="hero__links" id="hero-links">
+                        <!-- Links sociais gerados via app.js -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PROJETOS -->
+        <section id="projects" class="section container">
+            <div class="section__head">
+                <div>
+                    <span class="section__tag" data-i18n="projects.tag">// ARQUIVO_DE_BUILDS</span>
+                    <h2 class="section__title" data-i18n="projects.title">Projetos</h2>
+                </div>
+                <p class="section__counter" id="projects-count">0 projetos</p>
+            </div>
+
+            <!-- Barra de busca e filtros -->
+            <div class="toolbar">
+                <div class="search-box">
+                    <span class="search-box__icon" aria-hidden="true">⌕</span>
+                    <input id="search-input" type="search" autocomplete="off"
+                        data-i18n-placeholder="filters.searchPlaceholder"
+                        placeholder="Buscar por nome, descrição, tag ou ano..." aria-label="Buscar projetos" />
+                </div>
+
+                <div class="toolbar__selects">
+                    <select id="status-filter" class="select-ctrl" aria-label="Filtrar por status">
+                        <option value="all" data-i18n="filters.allStatuses">Todos os status</option>
+                        <option value="completed" data-i18n="status.completed">Concluído</option>
+                        <option value="in_progress" data-i18n="status.in_progress">Em progresso</option>
+                        <option value="archived" data-i18n="status.archived">Arquivado</option>
+                    </select>
+
+                    <select id="tech-filter" class="select-ctrl" aria-label="Filtrar por tecnologia">
+                        <option value="all" data-i18n="filters.allTechs">Todas as techs</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Pills de categoria + botão de limpar -->
+            <div class="category-bar">
+                <div id="category-pills" class="pills" role="group" aria-label="Categorias">
+                    <!-- Gerado via app.js -->
+                </div>
+                <button id="clear-filters" class="btn-clear" type="button" hidden data-i18n="filters.clear">
+                    Limpar filtros ×
+                </button>
+            </div>
+
+            <!-- Grade de cards -->
+            <div id="projects-grid" class="projects-grid" aria-live="polite">
+                <!-- Cards gerados via app.js a partir de projects.json -->
+            </div>
+
+            <!-- Estado vazio / erro -->
+            <div id="projects-state" class="state-box" hidden></div>
+        </section>
+
+        <!-- SOBRE MIM -->
+        <section id="about" class="section container">
+            <div class="section__head">
+                <div>
+                    <span class="section__tag" data-i18n="about.tag">// README.md</span>
+                    <h2 class="section__title" data-i18n="about.title">Sobre mim</h2>
+                </div>
+            </div>
+
+            <div class="about-grid">
+                <div class="panel about-panel">
+                    <p id="about-text"></p>
+                </div>
+
+                <div class="panel stats-panel" id="about-stats">
+                    <!-- Estatísticas rápidas geradas via app.js -->
+                </div>
+            </div>
+        </section>
+
+        <!-- TECH STACK -->
+        <section id="stack" class="section container">
+            <div class="section__head">
+                <div>
+                    <span class="section__tag" data-i18n="stack.tag">// TOOLKIT.config</span>
+                    <h2 class="section__title" data-i18n="stack.title">Tech Stack</h2>
+                </div>
+            </div>
+
+            <div id="stack-grid" class="stack-grid">
+                <!-- Grupos de tecnologias gerados via app.js -->
+            </div>
+        </section>
+    </main>
+
+    <!-- CONTATO / RODAPÉ -->
+    <footer id="contact" class="footer">
+        <div class="container">
+            <div class="footer__card">
+                <div class="footer__intro">
+                    <span class="section__tag" data-i18n="contact.tag">// PING_ME</span>
+                    <h2 class="section__title" data-i18n="contact.title">Vamos construir algo?</h2>
+                    <p class="footer__text" data-i18n="contact.subtitle">
+                        Aberto a ideias, colaborações, freelas e trocas técnicas.
+                    </p>
+                </div>
+
+                <div class="footer__actions" id="footer-links">
+                    <!-- Links gerados via app.js -->
+                </div>
+            </div>
+
+            <div class="footer__bottom">
+                <p>
+                    <span id="footer-copyright">© 2026 Seu Nome</span>
+                    <span class="footer__sep">//</span>
+                    <span data-i18n="footer.builtWith">Feito com HTML, CSS &amp; JS puro</span>
+                </p>
+                <a href="#top" class="back-top" data-i18n="footer.backTop">↑ Topo</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="./app.js" defer></script>
+</body>
+
+</html>

@@ -1,0 +1,137 @@
+[
+    {
+        "id": "neon-tasks",
+        "title": {
+            "pt": "NeonTasks",
+            "en": "NeonTasks"
+        },
+        "description": {
+            "pt": "Gerenciador de tarefas estilo Kanban com atalhos de teclado, modo foco e persistência local.",
+            "en": "Kanban-style task manager featuring keyboard shortcuts, focus mode, and local persistence."
+        },
+        "category": "web",
+        "status": "completed",
+        "year": 2026,
+        "tags": [
+            "React",
+            "TypeScript",
+            "Tailwind",
+            "Vite"
+        ],
+        "image": "",
+        "url": "https://exemplo.com/neontasks",
+        "repoUrl": "https://github.com/seu-usuario/neontasks"
+    },
+    {
+        "id": "pixel-synth",
+        "title": {
+            "pt": "PixelSynth 8-Bit",
+            "en": "PixelSynth 8-Bit"
+        },
+        "description": {
+            "pt": "Sintetizador chiptune no navegador com sequenciador visual e exportação em WAV via Web Audio API.",
+            "en": "Browser-based chiptune synthesizer with a visual sequencer and WAV export powered by Web Audio API."
+        },
+        "category": "creative",
+        "status": "completed",
+        "year": 2025,
+        "tags": [
+            "JavaScript",
+            "Web Audio API",
+            "Canvas",
+            "CSS3"
+        ],
+        "image": "",
+        "url": "https://exemplo.com/pixelsynth",
+        "repoUrl": "https://github.com/seu-usuario/pixelsynth"
+    },
+    {
+        "id": "git-pulse-cli",
+        "title": {
+            "pt": "GitPulse CLI",
+            "en": "GitPulse CLI"
+        },
+        "description": {
+            "pt": "Utilitário de terminal que resume commits, branches paradas e estatísticas semanais de repositórios.",
+            "en": "Terminal utility that summarizes commits, stale branches, and weekly repository insights."
+        },
+        "category": "cli",
+        "status": "in_progress",
+        "year": 2026,
+        "tags": [
+            "Node.js",
+            "TypeScript",
+            "CLI",
+            "Git"
+        ],
+        "image": "",
+        "url": "https://exemplo.com/gitpulse",
+        "repoUrl": "https://github.com/seu-usuario/gitpulse-cli"
+    },
+    {
+        "id": "nebula-api-gateway",
+        "title": {
+            "pt": "Nebula API Gateway",
+            "en": "Nebula API Gateway"
+        },
+        "description": {
+            "pt": "Gateway leve com rate limiting, autenticação JWT e painel de métricas em tempo real para microsserviços.",
+            "en": "Lightweight gateway with rate limiting, JWT auth, and real-time metrics dashboard for microservices."
+        },
+        "category": "backend",
+        "status": "completed",
+        "year": 2025,
+        "tags": [
+            "Python",
+            "FastAPI",
+            "Docker",
+            "PostgreSQL"
+        ],
+        "image": "",
+        "url": "https://exemplo.com/nebula-gateway"
+    },
+    {
+        "id": "cyber-pomodoro",
+        "title": {
+            "pt": "CyberPomodoro PWA",
+            "en": "CyberPomodoro PWA"
+        },
+        "description": {
+            "pt": "Temporizador Pomodoro instalável com som ambiente, histórico de sessões e notificações discretas.",
+            "en": "Installable Pomodoro timer with ambient audio, session logs, and subtle desktop notifications."
+        },
+        "category": "web",
+        "status": "in_progress",
+        "year": 2026,
+        "tags": [
+            "HTML5",
+            "CSS3",
+            "JavaScript",
+            "PWA"
+        ],
+        "image": "",
+        "url": "https://exemplo.com/cyberpomodoro",
+        "repoUrl": "https://github.com/seu-usuario/cyberpomodoro"
+    },
+    {
+        "id": "retro-md-notes",
+        "title": {
+            "pt": "RetroMD Notes",
+            "en": "RetroMD Notes"
+        },
+        "description": {
+            "pt": "Bloco de notas minimalista em Markdown com preview instantâneo e temas inspirados em terminais clássicos.",
+            "en": "Minimal Markdown scratchpad with live preview and classic terminal-inspired themes."
+        },
+        "category": "tools",
+        "status": "archived",
+        "year": 2024,
+        "tags": [
+            "JavaScript",
+            "Markdown",
+            "Electron"
+        ],
+        "image": "",
+        "url": "https://exemplo.com/retromd"
+    }
+]
