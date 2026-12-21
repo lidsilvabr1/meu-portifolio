@@ -2,7 +2,7 @@
    CONFIGURAÇÃO DO PERFIL (EDITE AQUI SEUS DADOS REAIS)
    ========================================================================== */
 const SITE_CONFIG = {
-    brand: 'dev.LID',
+    brand: 'dev.nick',
     name: 'Lideon.Silva',
     handle: '@Lid.Brasil',
     avatarUrl: '', // Ex.: './assets/avatar.png' (deixe vazio para usar o avatar pixel SVG)
