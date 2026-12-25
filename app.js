@@ -162,9 +162,30 @@ const STORAGE_KEYS = {
     lang: 'devport-lang',
 };
 
+function readStoredPreference(key) {
+    try {
+        return localStorage.getItem(key);
+    } catch {
+        return null;
+    }
+}
+
+function storePreference(key, value) {
+    try {
+        localStorage.setItem(key, value);
+    } catch {
+        // Preferences remain available for the current session.
+    }
+}
+
+const prefersLightTheme =
+    window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
+const storedTheme = readStoredPreference(STORAGE_KEYS.theme);
+const storedLang = readStoredPreference(STORAGE_KEYS.lang);
+
 const state = {
-    theme: localStorage.getItem(STORAGE_KEYS.theme) === 'light' ? 'light' : 'dark',
-    lang: localStorage.getItem(STORAGE_KEYS.lang) === 'en' ? 'en' : 'pt',
+    theme: storedTheme === 'light' || (!storedTheme && prefersLightTheme) ? 'light' : 'dark',
+    lang: storedLang === 'en' ? 'en' : 'pt',
     projects: [],
     loadError: false,
     filters: {
@@ -190,6 +211,8 @@ function escapeHtml(value = '') {
 function safeUrl(url) {
     if (!url || typeof url !== 'string') return '#';
     const trimmed = url.trim();
+    if (/https?:\/\/(?:exemplo\.com|example\.com)/i.test(trimmed)) return '#';
+    if (/github\.com\/(?:seu-usuario|your-username)(?:\/|$)/i.test(trimmed)) return '#';
     if (
         trimmed.startsWith('https://') ||
         trimmed.startsWith('http://') ||
@@ -280,6 +303,10 @@ function createFallbackCoverSvg(project, index = 0) {
    ========================================================================== */
 function applyTheme() {
     document.documentElement.setAttribute('data-theme', state.theme);
+    const themeColor = document.querySelector('meta[name="theme-color"]');
+    if (themeColor) {
+        themeColor.setAttribute('content', state.theme === 'dark' ? '#0d0a1f' : '#f4f6ff');
+    }
     const iconEl = document.getElementById('theme-icon');
     const labelEl = document.getElementById('theme-label');
 
@@ -499,7 +526,9 @@ function renderProjects() {
                 : 'completed';
             const statusLabel = escapeHtml(t(`status.${statusKey}`));
             const year = escapeHtml(project.year || '');
-            const projectUrl = escapeHtml(safeUrl(project.url));
+            const rawProjectUrl = safeUrl(project.url);
+            const hasProjectUrl = rawProjectUrl !== '#';
+            const projectUrl = escapeHtml(rawProjectUrl);
             const hasRepo = Boolean(project.repoUrl && safeUrl(project.repoUrl) !== '#');
             const repoUrl = hasRepo ? escapeHtml(safeUrl(project.repoUrl)) : '';
 
@@ -516,27 +545,42 @@ function renderProjects() {
 
             return `
         <article class="project-card">
-          <a href="${projectUrl}" class="project-card__media" target="_blank" rel="noopener noreferrer" aria-label="${title}">
-            ${mediaContent}
-            <div class="project-card__top-badges">
-              <span class="status-badge status-badge--${statusKey}">${statusLabel}</span>
-              ${year ? `<span class="year-badge">${year}</span>` : ''}
-            </div>
-          </a>
+          ${hasProjectUrl
+                    ? `<a href="${projectUrl}" class="project-card__media" target="_blank" rel="noopener noreferrer" aria-label="${title}">
+                        ${mediaContent}
+                        <div class="project-card__top-badges">
+                          <span class="status-badge status-badge--${statusKey}">${statusLabel}</span>
+                          ${year ? `<span class="year-badge">${year}</span>` : ''}
+                        </div>
+                      </a>`
+                    : `<div class="project-card__media">
+                        ${mediaContent}
+                        <div class="project-card__top-badges">
+                          <span class="status-badge status-badge--${statusKey}">${statusLabel}</span>
+                          ${year ? `<span class="year-badge">${year}</span>` : ''}
+                        </div>
+                      </div>`
+                }
 
           <div class="project-card__body">
             <span class="project-card__category">// ${category}</span>
             <h3 class="project-card__title">
-              <a href="${projectUrl}" target="_blank" rel="noopener noreferrer">${title}</a>
+              ${hasProjectUrl
+                    ? `<a href="${projectUrl}" target="_blank" rel="noopener noreferrer">${title}</a>`
+                    : title
+                }
             </h3>
             <p class="project-card__desc">${desc}</p>
 
             <div class="project-card__tags">${tagsHtml}</div>
 
             <div class="project-card__actions">
-              <a href="${projectUrl}" class="btn btn--primary" target="_blank" rel="noopener noreferrer">
-                ${escapeHtml(t('card.viewProject'))}
-              </a>
+              ${hasProjectUrl
+                    ? `<a href="${projectUrl}" class="btn btn--primary" target="_blank" rel="noopener noreferrer">
+                        ${escapeHtml(t('card.viewProject'))}
+                      </a>`
+                    : ''
+                }
               ${hasRepo
                     ? `<a href="${repoUrl}" class="btn" target="_blank" rel="noopener noreferrer">${escapeHtml(t('card.code'))}</a>`
                     : ''
@@ -584,13 +628,13 @@ async function loadProjects() {
 function bindEvents() {
     document.getElementById('theme-toggle').addEventListener('click', () => {
         state.theme = state.theme === 'dark' ? 'light' : 'dark';
-        localStorage.setItem(STORAGE_KEYS.theme, state.theme);
+        storePreference(STORAGE_KEYS.theme, state.theme);
         applyTheme();
     });
 
     document.getElementById('lang-toggle').addEventListener('click', () => {
         state.lang = state.lang === 'pt' ? 'en' : 'pt';
-        localStorage.setItem(STORAGE_KEYS.lang, state.lang);
+        storePreference(STORAGE_KEYS.lang, state.lang);
         applyTranslations();
     });
 

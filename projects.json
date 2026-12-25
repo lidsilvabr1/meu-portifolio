@@ -1,5 +1,27 @@
 [
     {
+        "id": "suite-ferramentas-offline",
+        "title": {
+            "pt": "Suíte de Ferramentas Offline",
+            "en": "Offline Tools Suite"
+        },
+        "description": {
+            "pt": "Coleção de ferramentas para trabalho, estudo e desenvolvimento, executadas localmente no navegador sem instalação ou servidor.",
+            "en": "A collection of tools for work, study, and development that run locally in the browser with no installation or server."
+        },
+        "category": "tools",
+        "status": "completed",
+        "tags": [
+            "HTML",
+            "CSS",
+            "JavaScript",
+            "Offline"
+        ],
+        "image": "https://raw.githubusercontent.com/lidsilvabr1/suite-ferramentas-offline/main/assets/preview.svg",
+        "url": "https://lidsilvabr1.github.io/suite-ferramentas-offline/",
+        "repoUrl": "https://github.com/lidsilvabr1/suite-ferramentas-offline"
+    },
+    {
         "id": "neon-tasks",
         "title": {
             "pt": "NeonTasks",

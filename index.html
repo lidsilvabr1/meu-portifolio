@@ -4,8 +4,20 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Portfólio estático de projetos de desenvolvimento com visual retro-cyber." />
-    <title>Lideon.Silva // Projetos</title>
+    <meta name="description"
+        content="Portfólio de Lideon Silva com projetos de desenvolvimento web, APIs e ferramentas open source." />
+    <meta name="theme-color" content="#0d0a1f" />
+    <meta name="robots" content="index, follow" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:title" content="Lideon Silva // Desenvolvedor" />
+    <meta property="og:description"
+        content="Projetos de desenvolvimento web, APIs e ferramentas open source." />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Lideon Silva // Desenvolvedor" />
+    <meta name="twitter:description"
+        content="Projetos de desenvolvimento web, APIs e ferramentas open source." />
+    <title>Lideon Silva // Desenvolvedor Full-Stack</title>
 
     <!-- Fontes: Pixel (destaques), Moderna (títulos/UI) e Mono (tags/código) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -22,6 +34,8 @@
 </head>
 
 <body>
+    <a class="skip-link" href="#main-content">Ir para o conteúdo principal</a>
+
     <!-- Camadas visuais de fundo (grid retro-cyber + scanlines sutis no dark mode) -->
     <div class="bg-grid" aria-hidden="true"></div>
     <div class="bg-glow" aria-hidden="true"></div>
@@ -59,7 +73,7 @@
 
     <main id="top">
         <!-- HERO / Perfil -->
-        <section class="hero container">
+        <section id="main-content" class="hero container" tabindex="-1">
             <div class="hero__card">
                 <div class="hero__avatar-wrap" id="hero-avatar">
                     <!-- Renderizado via app.js (imagem real ou avatar SVG pixel fallback) -->
@@ -202,6 +216,12 @@
             </div>
         </div>
     </footer>
+
+    <noscript>
+        <div class="container" style="padding: 1rem 0;">
+            <p>Ative o JavaScript para pesquisar projetos e alternar tema e idioma.</p>
+        </div>
+    </noscript>
 
     <script src="./app.js" defer></script>
 </body>
